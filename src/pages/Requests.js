@@ -178,15 +178,6 @@ const Requests = () => {
     setIsLoading(false);
   };
 
-  const handleStatusChange = async (id, newStatus) => {
-    // In a real app, you would update the status via API
-    setRequests(prev =>
-      prev.map(req =>
-        req.id === id ? { ...req, status: newStatus } : req
-      )
-    );
-  };
-
   const handleDelete = async (id) => {
     if (window.confirm('Are you sure you want to delete this request?')) {
       // In a real app, you would delete via API
