@@ -24,24 +24,17 @@ import {
   InputLabel,
   Select,
   MenuItem,
-  FormHelperText,
   CircularProgress,
   Grid,
 } from '@mui/material';
 import {
   Search as SearchIcon,
   Add as AddIcon,
-  CheckCircle as CheckCircleIcon,
-  Cancel as CancelIcon,
   Bloodtype as BloodtypeIcon,
   Edit as EditIcon,
   Delete as DeleteIcon,
   LocalHospital as HospitalIcon,
   Person as PersonIcon,
-  Phone as PhoneIcon,
-  Email as EmailIcon,
-  CalendarToday as CalendarIcon,
-  AccessTime as TimeIcon,
 } from '@mui/icons-material';
 import { format } from 'date-fns';
 
@@ -72,14 +65,11 @@ const Requests = () => {
     notes: '',
   });
 
-  // Mock data - replace with API call in a real application
   useEffect(() => {
     const fetchRequests = async () => {
       try {
-        // Simulate API call
         await new Promise(resolve => setTimeout(resolve, 1000));
         
-        // Mock data
         const mockRequests = Array.from({ length: 15 }, (_, i) => ({
           id: `REQ-${1000 + i}`,
           patientName: `Patient ${i + 1}`,

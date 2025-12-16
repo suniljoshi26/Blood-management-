@@ -25,7 +25,6 @@ import {
   Person as PersonIcon,
 } from '@mui/icons-material';
 import { Link } from 'react-router-dom';
-import axios from 'axios';
 
 const Donors = () => {
   const [donors, setDonors] = useState([]);
