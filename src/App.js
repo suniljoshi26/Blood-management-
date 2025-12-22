@@ -2,15 +2,19 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
-import { Box } from '@mui/material';
 
-// Components
-import Navbar from './components/layout/Navbar';
+// Layout
+import Layout from './components/layout';
+
+// Pages
 import Dashboard from './pages/Dashboard';
 import Donors from './pages/Donors';
 import AddDonor from './pages/AddDonor';
 import Inventory from './pages/Inventory';
 import Requests from './pages/Requests';
+import Analytics from './pages/Analytics';
+import Barcodes from './pages/Barcodes';
+import AuditLog from './pages/AuditLog';
 
 const theme = createTheme({
   palette: {
@@ -32,6 +36,31 @@ const theme = createTheme({
       fontWeight: 500,
     },
   },
+  components: {
+    MuiDrawer: {
+      styleOverrides: {
+        paper: {
+          backgroundColor: '#1a1a1a',
+          color: 'rgba(255, 255, 255, 0.7)',
+        },
+      },
+    },
+    MuiListItemButton: {
+      styleOverrides: {
+        root: {
+          '&.Mui-selected': {
+            backgroundColor: 'rgba(255, 255, 255, 0.1)',
+            '&:hover': {
+              backgroundColor: 'rgba(255, 255, 255, 0.15)',
+            },
+          },
+          '&:hover': {
+            backgroundColor: 'rgba(255, 255, 255, 0.05)',
+          },
+        },
+      },
+    },
+  },
 });
 
 function App() {
@@ -39,18 +68,18 @@ function App() {
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <Router>
-        <Box sx={{ display: 'flex' }}>
-          <Navbar />
-          <Box component="main" sx={{ flexGrow: 1, p: 3, mt: 8 }}>
-            <Routes>
-              <Route path="/" element={<Dashboard />} />
-              <Route path="/donors" element={<Donors />} />
-              <Route path="/add-donor" element={<AddDonor />} />
-              <Route path="/inventory" element={<Inventory />} />
-              <Route path="/requests" element={<Requests />} />
-            </Routes>
-          </Box>
-        </Box>
+        <Layout>
+          <Routes>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/donors" element={<Donors />} />
+            <Route path="/add-donor" element={<AddDonor />} />
+            <Route path="/inventory" element={<Inventory />} />
+            <Route path="/requests" element={<Requests />} />
+            <Route path="/analytics" element={<Analytics />} />
+            <Route path="/barcodes" element={<Barcodes />} />
+            <Route path="/audit-log" element={<AuditLog />} />
+          </Routes>
+        </Layout>
       </Router>
     </ThemeProvider>
   );

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Box,
   Typography,
@@ -18,15 +18,27 @@ import {
   Stepper,
   Step,
   StepLabel,
+  Snackbar,
+  Alert,
+  CircularProgress,
+  IconButton
 } from '@mui/material';
 import { Save, ArrowBack } from '@mui/icons-material';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
+import { donorsStorage, auditLogsStorage } from '../utils/storage';
 
 const bloodTypes = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
 
 const AddDonor = () => {
   const navigate = useNavigate();
+  const { id } = useParams();
   const [activeStep, setActiveStep] = useState(0);
+  const [loading, setLoading] = useState(false);
+  const [snackbar, setSnackbar] = useState({
+    open: false,
+    message: '',
+    severity: 'success'
+  });
   const [formData, setFormData] = useState({
     // Personal Information
     firstName: '',
@@ -71,19 +83,70 @@ const AddDonor = () => {
     setActiveStep((prevStep) => prevStep - 1);
   };
 
+  useEffect(() => {
+    if (id) {
+      // Edit mode - load donor data
+      const loadDonor = () => {
+        try {
+          const donor = JSON.parse(localStorage.getItem(`donor-${id}`));
+          if (donor) {
+            setFormData(donor);
+          }
+        } catch (error) {
+          console.error('Error loading donor:', error);
+          showSnackbar('Failed to load donor data', 'error');
+        }
+      };
+      loadDonor();
+    }
+  }, [id]);
+
+  const showSnackbar = (message, severity = 'success') => {
+    setSnackbar({
+      open: true,
+      message,
+      severity
+    });
+  };
+
+  const handleCloseSnackbar = () => {
+    setSnackbar(prev => ({ ...prev, open: false }));
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setLoading(true);
+    
     try {
-      // In a real app, you would send this data to your backend
-      // const response = await axios.post('http://localhost:5000/api/donors', formData);
-      console.log('Form submitted:', formData);
+      const donorData = {
+        ...formData,
+        name: `${formData.firstName} ${formData.lastName}`.trim(),
+        lastUpdated: new Date().toISOString(),
+        isAvailable: true // Ensure this field is set
+      };
+
+      if (id) {
+        // Update existing donor
+        await donorsStorage.update(id, donorData);
+        auditLogsStorage.logAction('UPDATE_DONOR', `Updated donor: ${donorData.name}`);
+        showSnackbar('Donor updated successfully');
+      } else {
+        // Add new donor
+        await donorsStorage.add(donorData);
+        auditLogsStorage.logAction('ADD_DONOR', `Added new donor: ${donorData.name}`);
+        showSnackbar('Donor added successfully');
+      }
       
-      // Show success message and redirect
-      alert('Donor added successfully!');
-      navigate('/donors');
+      // Navigate back after a short delay to show success message
+      setTimeout(() => {
+        navigate('/donors');
+      }, 1000);
+      
     } catch (error) {
-      console.error('Error adding donor:', error);
-      alert('Failed to add donor. Please try again.');
+      console.error('Error saving donor:', error);
+      showSnackbar('Failed to save donor', 'error');
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -384,10 +447,30 @@ const AddDonor = () => {
   };
 
   return (
-    <Box>
-      <Typography variant="h4" gutterBottom>
-        {activeStep === steps.length - 1 ? 'Review Donor Information' : 'Add New Donor'}
-      </Typography>
+    <Box p={3}>
+      <Box display="flex" alignItems="center" mb={3}>
+        <IconButton 
+          onClick={() => navigate('/donors')} 
+          disabled={loading}
+          sx={{ mr: 1 }}
+        >
+          <ArrowBack />
+        </IconButton>
+        <Typography variant="h4">
+          {id ? 'Edit Donor' : 'Add New Donor'}
+        </Typography>
+      </Box>
+      
+      <Snackbar
+        open={snackbar.open}
+        autoHideDuration={6000}
+        onClose={handleCloseSnackbar}
+        anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
+      >
+        <Alert onClose={handleCloseSnackbar} severity={snackbar.severity}>
+          {snackbar.message}
+        </Alert>
+      </Snackbar>
       
       <Stepper activeStep={activeStep} sx={{ mb: 4 }}>
         {steps.map((label) => (
