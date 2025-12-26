@@ -92,14 +92,14 @@ const AuditLog2 = () => {
     loadLogs();
   };
 
-  const addAuditLog = (logEntry) => {
-    const newLog = {
-      ...logEntry,
-      id: Date.now(),
-      timestamp: new Date().toISOString()
-    };
-    setLogs(prev => [newLog, ...prev]);
-  };
+  // const addAuditLog = (logEntry) => {
+  //   const newLog = {
+  //     ...logEntry,
+  //     id: Date.now(),
+  //     timestamp: new Date().toISOString()
+  //   };
+  //   setLogs(prev => [newLog, ...prev]);
+  // };
 
   const filteredLogs = logs.filter(log => {
     const searchLower = searchTerm.toLowerCase();

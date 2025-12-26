@@ -69,7 +69,7 @@ const AnalyticsDashboard = () => {
 
     window.addEventListener('storage', handleStorageChange);
     return () => window.removeEventListener('storage', handleStorageChange);
-  }, []);
+  }, [loadInventory]);
 
   const handleRefresh = () => {
     setLoading(true);

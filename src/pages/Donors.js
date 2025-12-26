@@ -45,6 +45,14 @@ const Donors = () => {
     severity: 'success'
   });
 
+  const showSnackbar = useCallback((message, severity = 'success') => {
+    setSnackbar({
+      open: true,
+      message,
+      severity
+    });
+  }, []);
+
   const loadDonors = useCallback(() => {
     try {
       setLoading(true);
@@ -74,14 +82,6 @@ const Donors = () => {
     window.addEventListener('storage', handleStorageChange);
     return () => window.removeEventListener('storage', handleStorageChange);
   }, [loadDonors]);
-
-  const showSnackbar = (message, severity = 'success') => {
-    setSnackbar({
-      open: true,
-      message,
-      severity
-    });
-  };
 
   const handleCloseSnackbar = () => {
     setSnackbar(prev => ({ ...prev, open: false }));

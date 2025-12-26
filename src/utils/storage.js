@@ -313,7 +313,7 @@ const initializeStorage = () => {
 initializeStorage();
 
 // Export all storage functions
-export default {
+const storageUtils = {
   storage,
   inventory: inventoryStorage,
   auditLogs: auditLogsStorage,
@@ -322,3 +322,5 @@ export default {
   settings: settingsStorage,
   STORAGE_KEYS
 };
+// Export the object
+export default storageUtils;

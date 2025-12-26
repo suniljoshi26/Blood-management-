@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Box, Grid, Paper, Typography, Button, Card, CardContent, CardHeader, Divider, Chip } from '@mui/material';
+import { Box, Grid, Typography, Button, Card, CardContent, CardHeader, Divider, Chip } from '@mui/material';
 import {
   People as PeopleIcon,
   LocalHospital as HospitalIcon,

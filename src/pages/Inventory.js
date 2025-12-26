@@ -104,6 +104,7 @@ const Inventory = () => {
       setIsLoading(false);
     }
   };
+  console.log(error)
 
   useEffect(() => {
     loadInventory();
