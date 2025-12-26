@@ -20,7 +20,6 @@ import {
   StepLabel,
   Snackbar,
   Alert,
-  CircularProgress,
   IconButton
 } from '@mui/material';
 import { Save, ArrowBack } from '@mui/icons-material';

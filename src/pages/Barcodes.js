@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Box, Typography, Paper, CircularProgress, Button } from '@mui/material';
+import { Box, Typography, CircularProgress, Button } from '@mui/material';
 import { Refresh as RefreshIcon } from '@mui/icons-material';
 import { inventoryStorage } from '../utils/storage';
 import BarcodeManager from '../components/BarcodeManager';

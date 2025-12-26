@@ -3,15 +3,11 @@ import {
   Box, 
   Button, 
   TextField, 
-  Dialog, 
-  DialogTitle, 
-  DialogContent, 
-  DialogActions,
   Grid,
   Paper,
   Typography
 } from '@mui/material';
-import { Print, QrCode, Search } from '@mui/icons-material';
+import { Print, Search } from '@mui/icons-material';
 import Barcode from 'react-barcode';
 import { QRCodeSVG } from 'qrcode.react';
 import { useReactToPrint } from 'react-to-print';

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { STORAGE_KEYS } from '../utils/storage';
 import {
   Box,
@@ -38,18 +38,18 @@ const Donors = () => {
   const [rowsPerPage, setRowsPerPage] = useState(5);
   const [searchTerm, setSearchTerm] = useState('');
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [, setError] = useState(null);
   const [snackbar, setSnackbar] = useState({
     open: false,
     message: '',
     severity: 'success'
   });
 
-  const loadDonors = () => {
+  const loadDonors = useCallback(() => {
     try {
       setLoading(true);
       const allDonors = donorsStorage.getAll();
-      console.log('Loaded donors:', allDonors); // Debug log
+      console.log('Loaded donors:', allDonors);
       setDonors(allDonors || []);
       setError(null);
     } catch (error) {
@@ -59,7 +59,7 @@ const Donors = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [showSnackbar]);
 
   useEffect(() => {
     loadDonors();
@@ -73,7 +73,7 @@ const Donors = () => {
 
     window.addEventListener('storage', handleStorageChange);
     return () => window.removeEventListener('storage', handleStorageChange);
-  }, []);
+  }, [loadDonors]);
 
   const showSnackbar = (message, severity = 'success') => {
     setSnackbar({
